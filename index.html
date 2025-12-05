@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=0.5, user-scalable=yes, viewport-fit=cover, shrink-to-fit=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>HDP</title>
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-size: 1.2rem;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    <noscript>
+        <div style="text-align: center; padding: 50px; color: white; font-size: 1.5rem;">
+            JavaScript is required to use this application.
+        </div>
+    </noscript>
+    <div class="app-container">
+        <!-- Top Controls Bar -->
+        <header class="header">
+            <div class="logo">
+                <h1>HDP</h1>
+            </div>
+            <div class="top-controls">
+                <div class="control-item preset-selector">
+                    <label for="soundPreset">Preset</label>
+                    <select id="soundPreset" class="preset-select">
+                        <option value="default">Default</option>
+                        <option value="acoustic">Dead</option>
+                        <option value="hard">Hard</option>
+                        <option value="hiphop">Hip-Hop</option>
+                    </select>
+                </div>
+                <div class="control-item">
+                    <label for="masterVolume">Volume</label>
+                    <div class="control-wrapper">
+                        <input type="range" id="masterVolume" min="0" max="100" value="75" class="slider">
+                        <span id="masterVolumeValue">75</span>%
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="sensitivity">Sensitivity</label>
+                    <div class="control-wrapper">
+                        <input type="range" id="sensitivity" min="0" max="100" value="50" class="slider">
+                        <span id="sensitivityValue">50</span>%
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label for="reverb">Reverb</label>
+                    <div class="control-wrapper">
+                        <input type="range" id="reverb" min="0" max="100" value="0" class="slider">
+                        <span id="reverbValue">0</span>%
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Features Bar -->
+        <div class="features-bar">
+            <div class="features-group">
+                <button id="metronomeBtn" class="feature-btn">
+                    <span class="btn-icon">♫</span>
+                    <span class="btn-text">Metronome</span>
+                </button>
+                <div class="metronome-control" id="metronomeControl" style="display: none;">
+                    <label for="metronomeTempo">BPM:</label>
+                    <input type="range" id="metronomeTempo" min="60" max="200" value="120" class="slider-small">
+                    <span id="metronomeTempoValue">120</span>
+                </div>
+            </div>
+            
+            <div class="features-group recording-group">
+                <button id="recordBtn" class="feature-btn record-btn">
+                    <span class="btn-icon">●</span>
+                    <span class="btn-text">Record</span>
+                </button>
+                <button id="playbackBtn" class="feature-btn" disabled>
+                    <span class="btn-icon">▶</span>
+                    <span class="btn-text">Play</span>
+                </button>
+                <button id="stopBtn" class="feature-btn" style="display: none;">
+                    <span class="btn-icon">⏸</span>
+                    <span class="btn-text">Stop</span>
+                </button>
+                <button id="clearBtn" class="feature-btn">
+                    <span class="btn-icon">🗑</span>
+                    <span class="btn-text">Clear</span>
+                </button>
+                <div class="recording-status" id="recordingStatus" style="display: none;">
+                    <span class="recording-indicator">●</span>
+                    <span>Recording</span>
+                </div>
+                <div id="recordingTimer" class="recording-timer" style="display: none;">
+                    <span id="timerValue">00:00</span>
+                </div>
+            </div>
+            
+            <div class="features-group">
+                <button id="loopBtn" class="feature-btn">
+                    <span class="btn-icon">🔁</span>
+                    <span class="btn-text">Loop</span>
+                </button>
+                <div class="playback-speed">
+                    <label for="playbackSpeed">Speed:</label>
+                    <select id="playbackSpeed" class="speed-select">
+                        <option value="0.5">0.5x</option>
+                        <option value="0.75">0.75x</option>
+                        <option value="1" selected>1x</option>
+                        <option value="1.25">1.25x</option>
+                        <option value="1.5">1.5x</option>
+                        <option value="2">2x</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="features-group">
+                <button id="exportBtn" class="feature-btn" style="display: none;">
+                    <span class="btn-icon">⬇</span>
+                    <span class="btn-text">Export</span>
+                </button>
+                <button id="importBtn" class="feature-btn">
+                    <span class="btn-icon">⬆</span>
+                    <span class="btn-text">Import</span>
+                </button>
+            </div>
+            
+            <div class="features-group">
+                <button id="effectsBtn" class="feature-btn">
+                    <span class="btn-icon">🎛</span>
+                    <span class="btn-text">Effects</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="drum-pad-container">
+                <div class="pad-grid" id="padGrid">
+                    <!-- Pads will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h2>Recording</h2>
+                    <div id="recordingInfo" class="recording-info">
+                        No recording yet
+                    </div>
+                    <div class="recording-actions" id="recordingActions" style="display: none;">
+                        <button id="exportBtnSide" class="action-btn">Export</button>
+                        <button id="importBtnSide" class="action-btn">Import</button>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h2>Pad Volumes</h2>
+                    <div class="pad-volume-controls" id="padVolumeControls">
+                        <!-- Pad volume controls will be generated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h2>Metronome</h2>
+                    <div class="metronome-visualizer" id="metronomeVisualizer">
+                        <div class="beat-indicator" id="beatIndicator"></div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Effects Panel Modal -->
+    <div class="effects-modal-overlay" id="effectsModalOverlay" style="display: none;">
+        <div class="effects-modal">
+            <div class="effects-modal-header">
+                <h2>🎛 Effects</h2>
+                <button class="effects-close-btn" id="effectsCloseBtn">✕</button>
+            </div>
+            <div class="effects-modal-content">
+                <div class="effect-group">
+                    <div class="effect-label">
+                        <label for="compression">Compression</label>
+                        <span class="effect-value" id="compressionValue">0%</span>
+                    </div>
+                    <input type="range" id="compression" min="0" max="100" value="0" class="effect-slider">
+                    <div class="effect-description">Adds punch and consistency to your drums</div>
+                </div>
+                
+                <div class="effect-group">
+                    <div class="effect-label">
+                        <label for="delay">Delay</label>
+                        <span class="effect-value" id="delayValue">0%</span>
+                    </div>
+                    <input type="range" id="delay" min="0" max="100" value="0" class="effect-slider">
+                    <div class="effect-description">Creates echo and spatial depth</div>
+                </div>
+                
+                <div class="effect-group">
+                    <div class="effect-label">
+                        <label for="delayTime">Delay Time</label>
+                        <span class="effect-value" id="delayTimeValue">300ms</span>
+                    </div>
+                    <input type="range" id="delayTime" min="50" max="1000" value="300" class="effect-slider">
+                    <div class="effect-description">Adjust delay timing</div>
+                </div>
+                
+                <div class="effect-group">
+                    <div class="effect-label">
+                        <label for="delayFeedback">Delay Feedback</label>
+                        <span class="effect-value" id="delayFeedbackValue">30%</span>
+                    </div>
+                    <input type="range" id="delayFeedback" min="0" max="90" value="30" class="effect-slider">
+                    <div class="effect-description">Control echo repetitions</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js" defer></script>
+    <script src="./script.js" defer></script>
+    <script>
+        window.addEventListener('load', function() {
+            if (typeof audioContext === 'undefined') {
+                console.error('Audio context not initialized');
+            }
+            if (!document.getElementById('padGrid')) {
+                console.error('DOM elements not found');
+            }
+        });
+        
+        window.addEventListener('error', function(e) {
+            if (e.target.tagName === 'SCRIPT' || e.target.tagName === 'LINK') {
+                console.error('Failed to load resource:', e.target.src || e.target.href);
+            }
+        }, true);
+    </script>
+</body>
+</html>
